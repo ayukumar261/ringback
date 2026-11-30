@@ -116,7 +116,7 @@ Lookup configuration (see the API's `.env.example` for defaults):
 
 | Variable | Default | Behavior |
 | --- | --- | --- |
-| `RINGBACK_LOOKUP_CACHE_TTL_SECONDS` | `86400` | Successful known results expire after this many seconds (maximum 86400), including when Redis retains an old entry. |
+| `RINGBACK_LOOKUP_CACHE_TTL_SECONDS` | `2592000` | Successful known results expire after this many seconds (maximum 2592000), including when Redis retains an old entry. |
 | `RINGBACK_LOOKUP_TIMEOUT_MS` | `5000` | Lookup request timeout, bounded to 1–30000 milliseconds. Cache reads/writes have separate short timeouts and are best effort. |
 
 The [Twilio Line Type Intelligence documentation](https://www.twilio.com/docs/lookup/v2-api/line-type-intelligence) describes the paid Lookup package. Geographic numbers in Canada and other non-US NANP destinations return `422 unsupported_country` before Lookup, so Canadian NPAC access is not needed for those numbers. Missing or unknown line-type data returns `503 line_type_unavailable`; a provider timeout or invalid response returns `503 lookup_unavailable`; authentication failure returns `503 lookup_access_denied`.
@@ -373,7 +373,7 @@ The API saves provider spending in MongoDB's `expenses` collection, one document
 | `elastic_sip_trunking` | The call's Twilio SIP leg     | `reported` from Twilio's Calls API after hangup       |
 | `elevenlabs_agent`     | The call's ElevenLabs session | `reported` from the conversation's total after hangup |
 
-`amountCents` is exact cents as Decimal128, keeping fractions of a cent. It stays `null` while `pending`; an unknown amount is never zero. Lookup results cached in Redis for 24 hours by default (`RINGBACK_LOOKUP_CACHE_TTL_SECONDS=86400`) cost nothing and add no expense. Lookups for rejected or abandoned requests are kept.
+`amountCents` is exact cents as Decimal128, keeping fractions of a cent. It stays `null` while `pending`; an unknown amount is never zero. Lookup results cached in Redis for 30 days by default (`RINGBACK_LOOKUP_CACHE_TTL_SECONDS=2592000`) cost nothing and add no expense. Lookups for rejected or abandoned requests are kept.
 
 A background collector fetches the SIP and ElevenLabs prices, retrying with backoff until the provider has priced the call. Set `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN`, and an `ELEVENLABS_API_KEY` that can read the worker's conversations. Calls with no Twilio call SID or ElevenLabs conversation ID are logged and not tracked. SIP attribution events never reach the customer's live feed.
 

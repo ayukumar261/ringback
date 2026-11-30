@@ -318,7 +318,7 @@ it("loads redacted credentials and bounded cache/timeout configuration", async (
     ["TWILIO_AUTH_TOKEN", "secret"],
   ]);
   expect(config.timeoutMs).toBe(5_000);
-  expect(config.cacheTtlSeconds).toBe(86_400);
+  expect(config.cacheTtlSeconds).toBe(2_592_000);
   expect(JSON.stringify(config)).not.toMatch(/AC_private|secret/);
   for (const setting of [
     "RINGBACK_LOOKUP_TIMEOUT_MS",

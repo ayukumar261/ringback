@@ -105,8 +105,8 @@ export const twilioConfig = Config.all({
   timeoutMs: positive("RINGBACK_LOOKUP_TIMEOUT_MS", 5_000, 30_000),
   cacheTtlSeconds: positive(
     "RINGBACK_LOOKUP_CACHE_TTL_SECONDS",
-    86_400,
-    86_400,
+    2_592_000,
+    2_592_000,
   ),
 });
 
