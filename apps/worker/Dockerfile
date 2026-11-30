@@ -3,7 +3,7 @@
 # ONNX Runtime uses glibc. Build and run against the same Debian release.
 FROM golang:1.26-bookworm AS builder
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential pkg-config libopus-dev libopusfile-dev curl ca-certificates \
+    build-essential pkg-config libopus-dev libopusfile-dev curl ca-certificates unzip \
     meson ninja-build libabsl-dev=20220623.1-1+deb12u2 \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
